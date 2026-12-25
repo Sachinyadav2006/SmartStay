@@ -1,0 +1,51 @@
+.mt-section { display: grid; gap: 18px; color: #173d35; }
+.mt-heading, .mt-item, .mt-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mt-heading, .mt-item { justify-content: space-between; }
+.mt-heading h2, .mt-item h3 { margin: 4px 0; }
+.mt-heading p, .mt-item p { margin: 5px 0; line-height: 1.55; }
+.mt-heading p, .mt-muted, .mt-item small { color: #62776c; }
+.mt-item, .mt-form, .mt-table-wrap { border: 1px solid #dce8dc; background: #fff; border-radius: 12px; }
+.mt-item { padding: 16px; }
+.mt-unread { border-left: 4px solid #c69a32; background: #fffdf4; }
+.mt-list, .mt-form, .mt-stats { display: grid; gap: 12px; }
+.mt-review { display: block; }
+.mt-review > div { width: 100%; }
+.mt-reply { padding: 10px; border-radius: 8px; background: #eef7ee; }
+.mt-form { padding: 14px; margin: 10px 0; justify-items: start; }
+.mt-form label, .mt-field { display: grid; gap: 5px; font-size: 13px; font-weight: 600; }
+.mt-form label { width: 100%; }
+.mt-form input, .mt-form select, .mt-form textarea, .mt-field input {
+  padding: 9px; border: 1px solid #cbdccc; border-radius: 7px; background: white; color: #173d35; font: inherit;
+}
+.mt-form textarea { min-height: 80px; resize: vertical; }
+.mt-button { padding: 9px 13px; border: 1px solid #b9cfbf; border-radius: 8px; background: #f2faf1; color: #173d35; font-weight: 700; cursor: pointer; }
+.mt-button:disabled { opacity: .55; cursor: default; }
+.mt-error { color: #a22f34; }
+.mt-table-wrap { overflow-x: auto; }
+.mt-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.mt-table th, .mt-table td { padding: 11px; border-bottom: 1px solid #e2ece2; white-space: nowrap; }
+.mt-table th { background: #f2f8f1; }
+.mt-table small { display: block; color: #62776c; font-weight: 400; }
+.mt-reserved { background: #fff3d2; }
+.mt-stats { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin: 12px 0; }
+.mt-section, .mt-heading > *, .mt-actions, .mt-table-wrap { min-width: 0; }
+.manager-report-print { min-width: 0; }
+@media (max-width: 600px) {
+  .mt-heading, .mt-heading .mt-actions { width: 100%; }
+  .mt-heading .mt-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mt-field input { width: 100%; min-width: 0; }
+  .mt-button { min-height: 40px; }
+  .mt-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mt-item { padding: 12px; overflow-wrap: anywhere; }
+}
+@media print {
+  html, body { min-width: 0 !important; width: auto !important; overflow: visible !important; background: white !important; }
+  body:has(.manager-report-print) *:not(:has(.manager-report-print)):not(.manager-report-print):not(.manager-report-print *) { display: none !important; }
+  body:has(.manager-report-print) *:has(.manager-report-print) { display: block !important; position: static !important; width: auto !important; min-height: 0 !important; height: auto !important; padding: 0 !important; margin: 0 !important; overflow: visible !important; }
+  .manager-report-print { width: 100%; color: #111; background: white; }
+  .manager-report-print::before { content: "SmartStay - Manager Report"; display: block; font-size: 20pt; font-weight: 700; margin-bottom: 12pt; }
+  .manager-report-print .mt-table-wrap { overflow: visible !important; }
+  .manager-report-print .mt-table th, .manager-report-print .mt-table td { white-space: normal; padding: 6pt; }
+  .manager-report-print tr, .manager-report-print .mt-item { break-inside: avoid; }
+  .manager-report-print thead { display: table-header-group; }
+}

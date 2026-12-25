@@ -1,0 +1,159 @@
+
+.payment-page {
+  min-height: 100vh;
+  padding: 35px 20px 65px;
+  background: #f0fff0;
+  color: #183b2b;
+}
+
+.payment-container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.payment-back {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: #315541;
+  text-decoration: none;
+}
+
+.payment-heading {
+  margin: 30px 0;
+}
+
+.payment-heading > span {
+  color: #a77a1c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.payment-heading h1 {
+  margin: 8px 0;
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.payment-heading p,
+.payment-order > p {
+  color: #6b7d70;
+}
+
+.payment-grid {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  align-items: start;
+  gap: 25px;
+}
+
+.payment-card {
+  padding: 25px;
+  border: 1px solid #dfebdf;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 12px 35px #183b2b0b;
+}
+
+.payment-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+}
+
+.payment-method {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 13px 0;
+  padding: 16px;
+  border: 1px solid #e1e9df;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.payment-method input {
+  accent-color: #194d35;
+}
+
+.payment-warning {
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff5df;
+  color: #805e20;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.payment-pay-btn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #194d35;
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.payment-pay-btn:hover {
+  background: #a77a1c;
+}
+
+.payment-pay-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.payment-order img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 13px;
+}
+
+.payment-order h2 {
+  margin: 18px 0 5px;
+}
+
+.payment-order > p {
+  margin: 5px 0 18px;
+}
+
+.payment-order > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+.payment-order > div span {
+  color: #708074;
+}
+
+.payment-order .payment-total {
+  padding-top: 17px;
+  border-top: 1px solid #e3ebe2;
+  font-size: 18px;
+}
+
+.payment-safe {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+
+@media (max-width: 750px) {
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-page {
+    padding: 25px 15px 45px;
+  }
+}

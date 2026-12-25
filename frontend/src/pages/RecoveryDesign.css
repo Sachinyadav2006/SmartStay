@@ -1,0 +1,15 @@
+.recovery-design .recovery-fields { display: grid; gap: 15px; margin-top: 5px; }
+.recovery-design .recovery-field { display: grid; gap: 7px; color: #314c40; font-size: 13px; font-weight: 700; }
+.recovery-design .recovery-placeholder {
+  display: flex; align-items: center; min-height: 49px; padding: 0 14px;
+  border: 1px solid #dce6df; border-radius: 11px; background: #f9fbf9;
+  color: #819086; font-size: 15px; font-weight: 400;
+}
+.recovery-design .recovery-action {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 51px; border-radius: 12px; background: linear-gradient(110deg,#1e7959,#12573f);
+  color: white; font-size: 15px; font-weight: 700;
+}
+.recovery-design .recovery-note { margin: 10px 0 0; color: #64776e; font-size: 12px; text-align: center; }
+.recovery-design .recovery-preview-link { margin: 8px 0 0; text-align: center; font-size: 12px; }
+.recovery-design .recovery-preview-link a { color: #176b50; }

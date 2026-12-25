@@ -1,0 +1,130 @@
+
+.success-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 35px 16px;
+  background: #f0fff0;
+  color: #183b2b;
+}
+
+.success-card {
+  width: min(570px, 100%);
+  padding: 35px;
+  border: 1px solid #dceadd;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 18px 50px #183b2b12;
+}
+
+.success-icon {
+  display: block;
+  margin: 0 auto 18px;
+  color: #27834e;
+}
+
+.success-eyebrow {
+  display: block;
+  color: #a77a1c;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.success-card > h1 {
+  margin: 12px 0;
+  text-align: center;
+  font-size: clamp(27px, 5vw, 36px);
+}
+
+.success-card > p {
+  color: #6b7d70;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.success-hotel {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 25px 0;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e3ebe2;
+}
+
+.success-hotel img {
+  width: 95px;
+  height: 80px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.success-hotel h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.success-hotel p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  color: #718076;
+  font-size: 13px;
+}
+
+.success-detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 17px 0;
+  font-size: 14px;
+}
+
+.success-detail span {
+  color: #718076;
+}
+
+.success-detail strong {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.success-amount {
+  padding-top: 17px;
+  border-top: 1px solid #e3ebe2;
+  font-size: 17px;
+}
+
+.success-primary-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 25px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #194d35;
+  color: white;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.success-primary-btn:hover {
+  background: #a77a1c;
+}
+
+.success-secondary-link {
+  display: block;
+  margin-top: 17px;
+  color: #315541;
+  text-align: center;
+  text-decoration: none;
+}
+
+@media (max-width: 480px) {
+  .success-card {
+    padding: 24px 18px;
+  }
+}

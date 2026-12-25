@@ -1,0 +1,297 @@
+
+.smart-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(240, 255, 240, 0.97);
+  border-bottom: 1px solid rgba(23, 61, 53, 0.09);
+  box-shadow: 0 5px 22px rgba(23, 61, 53, 0.06);
+  backdrop-filter: blur(14px);
+}
+
+.smart-nav-inner {
+  max-width: 1540px;
+  min-height: 110px;
+  margin: auto;
+  padding: 12px 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* Brand */
+.smart-brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.smart-brand-logo {
+  width: 105px;
+  height: 88px;
+  object-fit: contain;
+}
+
+.smart-brand-name {
+  color: #174a3c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(29px, 3vw, 46px);
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  white-space: nowrap;
+}
+
+.smart-brand-name span {
+  color: #c49a31;
+}
+
+/* Navigation */
+.smart-nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(25px, 4vw, 65px);
+  flex: 1;
+}
+
+.smart-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 3vw, 43px);
+}
+
+.smart-nav-link {
+  position: relative;
+  padding: 13px 0;
+  color: #273e37;
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.smart-nav-link:hover,
+.smart-nav-link.active {
+  color: #176c50;
+}
+
+.smart-nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  border-radius: 10px;
+  background: #c49a31;
+  transition: width 0.25s ease;
+}
+
+.smart-nav-link:hover::after,
+.smart-nav-link.active::after {
+  width: 100%;
+}
+
+/* Login and signup */
+.smart-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  flex-shrink: 0;
+}
+
+.smart-login-btn,
+.smart-signup-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 49px;
+  padding: 0 20px;
+  border-radius: 15px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.smart-logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 49px;
+  padding: 0 20px;
+  border-radius: 15px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  color: red;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.smart-login-btn {
+  color: #17644d;
+  background: transparent;
+  border: 1.5px solid #17644d;
+}
+
+.smart-login-btn:hover {
+  background: #e1f2e5;
+  transform: translateY(-2px);
+}
+
+.smart-signup-btn {
+  color: #fff;
+  background: linear-gradient(135deg, #176b50, #104a39);
+  border: 1px solid transparent;
+  box-shadow: 0 5px 13px rgba(23, 107, 80, 0.13);
+}
+
+.smart-signup-btn:hover {
+  background: #0d4937;
+  box-shadow: 0 8px 18px rgba(23, 107, 80, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Mobile menu */
+.smart-menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: #174a3c;
+  background: transparent;
+  border: 1px solid #d6e6d9;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+@media (max-width: 1150px) {
+  .smart-nav-inner {
+    padding: 12px 24px;
+    gap: 18px;
+  }
+
+  .smart-brand {
+    gap: 8px;
+  }
+
+  .smart-brand-logo {
+    width: 75px;
+    height: 68px;
+  }
+
+  .smart-nav-content {
+    gap: 22px;
+  }
+
+  .smart-nav-links {
+    gap: 19px;
+  }
+
+  .smart-nav-link {
+    font-size: 14px;
+  }
+
+  .smart-login-btn,
+  .smart-signup-btn {
+    padding: 0 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .smart-nav-inner {
+    min-height: 82px;
+    padding: 8px 20px;
+  }
+
+  .smart-brand-logo {
+    width: 67px;
+    height: 62px;
+  }
+
+  .smart-brand-name {
+    font-size: 31px;
+    letter-spacing: -1px;
+  }
+
+  .smart-menu-toggle {
+    display: inline-flex;
+  }
+
+  .smart-nav-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: #f0fff0;
+    border-top: 1px solid #dce9df;
+    box-shadow: 0 12px 20px rgba(23, 61, 53, 0.09);
+    align-items: stretch;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .smart-nav-content.smart-nav-open {
+    display: flex;
+  }
+
+  .smart-nav-links {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .smart-nav-link {
+    padding: 12px 8px;
+    font-size: 15px;
+  }
+
+  .smart-nav-link::after {
+    display: none;
+  }
+
+  .smart-nav-actions {
+    padding-top: 15px;
+    border-top: 1px solid #dce9df;
+  }
+
+  .smart-nav-actions a {
+    flex: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .smart-nav-inner {
+    padding: 8px 13px;
+  }
+
+  .smart-brand-logo {
+    width: 54px;
+    height: 54px;
+  }
+
+  .smart-brand-name {
+    font-size: 27px;
+  }
+}

@@ -1,0 +1,72 @@
+.stay-preferences, .stay-tools, .stay-card-tools, .stay-modal-head, .stay-steps { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+.stay-preferences button, .stay-preferences select, .stay-chip, .stay-card-tools button {
+  border:1px solid #c6d9cd; border-radius:9px; background:#f4faf5; color:#185940; padding:8px 11px; font:inherit; cursor:pointer;
+}
+.stay-preferences button { font-size:19px; line-height:1; }
+.stay-preferences select { font-size:12px; font-weight:700; }
+.stay-tools { margin:0 0 18px; padding:13px; border:1px solid #d8e6dc; border-radius:13px; background:#fff; }
+.stay-tools label, .stay-checkin-form label { display:grid; gap:5px; font-size:13px; font-weight:600; }
+.stay-tools input, .stay-checkin-form input, .stay-checkin-form textarea {
+  border:1px solid #c6d9cd; border-radius:8px; padding:9px; background:#fff; color:#173d31; font:inherit; min-width:0;
+}
+.stay-tools select { border:1px solid #c6d9cd; border-radius:8px; padding:9px; background:#fff; color:#173d31; font:inherit; }
+.stay-coupon { display:grid; gap:8px; margin:14px 0; justify-items:start; }
+.stay-coupon .booking-field { width:100%; }
+.stay-coupon p, .stay-arrival-details p { margin:4px 0; font-size:13px; }
+.stay-arrival-details summary { cursor:pointer; font-size:12px; color:#176b50; }
+.stay-chip { display:inline-block; text-decoration:none; font-size:13px; font-weight:700; }
+.stay-chip:disabled, .stay-card-tools button:disabled { opacity:.55; cursor:default; }
+.stay-card-tools { margin-top:9px; }
+.stay-card-tools button { font-size:12px; padding:6px 9px; }
+.stay-card-tools button[aria-pressed="true"] { background:#176b50; color:white; }
+.stay-modal-backdrop { position:fixed; inset:0; z-index:2000; display:grid; place-items:center; padding:14px; background:#132e24a8; }
+.stay-modal { width:min(780px,100%); max-height:90dvh; overflow:auto; padding:22px; border-radius:18px; background:#fff; color:#173d31; box-shadow:0 18px 60px #142c2240; }
+.stay-modal-head { justify-content:space-between; }
+.stay-modal-head h2 { margin:0; }
+.stay-modal-head button { border:0; background:#eaf3eb; border-radius:8px; color:#173d31; font-size:23px; cursor:pointer; }
+.stay-map-frame { width:100%; height:360px; border:0; border-radius:12px; }
+.stay-compare-grid, .stay-calendar-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-top:12px; }
+.stay-compare-card, .stay-calendar, .stay-journey { padding:13px; border:1px solid #d8e6dc; border-radius:12px; background:#f7fbf7; color:#173d31; }
+.stay-calendar-grid button { display:grid; gap:4px; padding:9px; border:1px solid #c6d9cd; border-radius:8px; background:white; color:#185940; cursor:pointer; }
+.stay-calendar-grid button:disabled { opacity:.55; cursor:default; }
+.stay-journey { margin:12px 0; }
+.stay-steps { margin:10px 0; }
+.stay-steps span { padding:5px 9px; border-radius:20px; background:#e4eae5; font-size:12px; }
+.stay-steps .done { background:#d2e9d7; color:#145638; }
+.stay-checkin-form { display:grid; gap:10px; margin-top:10px; }
+html[data-stay-theme="dark"] body { background:#14241e; color:#e6f0e8; }
+html[data-stay-theme="dark"] .smart-navbar,
+html[data-stay-theme="dark"] .hotels-sidebar, html[data-stay-theme="dark"] .hotels-card,
+html[data-stay-theme="dark"] .stay-tools, html[data-stay-theme="dark"] .auth-card,
+html[data-stay-theme="dark"] .booking-form-card, html[data-stay-theme="dark"] .booking-summary-card {
+  background:#20372c; color:#e6f0e8; border-color:#3d5948;
+}
+html[data-stay-theme="dark"] .smart-nav-link, html[data-stay-theme="dark"] .smart-brand-name,
+html[data-stay-theme="dark"] .hotels-card h2 { color:#e6f0e8; }
+html[data-stay-theme="dark"] .hotels-page, html[data-stay-theme="dark"] .booking-page,
+html[data-stay-theme="dark"] .auth-page { background:#14241e; }
+html[data-stay-theme="dark"] .auth-page .auth-form h1,
+html[data-stay-theme="dark"] .auth-page .auth-logo,
+html[data-stay-theme="dark"] .auth-page .auth-form form > label,
+html[data-stay-theme="dark"] .booking-page h1,
+html[data-stay-theme="dark"] .booking-page h2,
+html[data-stay-theme="dark"] .booking-page .booking-field,
+html[data-stay-theme="dark"] .hotels-page h2 { color:#e6f0e8; }
+html[data-stay-theme="dark"] .auth-page .auth-subtitle,
+html[data-stay-theme="dark"] .auth-page .auth-switch,
+html[data-stay-theme="dark"] .hotels-page .hotels-description { color:#b7cabc; }
+html[data-stay-theme="dark"] .my-bookings-page { background:#14241e; color:#e6f0e8; }
+html[data-stay-theme="dark"] .my-bookings-header h1,
+html[data-stay-theme="dark"] .my-bookings-page h2,
+html[data-stay-theme="dark"] .my-bookings-page h3 { color:#e6f0e8; }
+html[data-stay-theme="dark"] .my-bookings-page :is(.booking-card,.booking-stat-card,.booking-list-section),
+html[data-stay-theme="dark"] .smart-dashboard :is(.sd-panel,.sd-card) { background:#20372c; color:#e6f0e8; border-color:#3d5948; }
+html[data-stay-theme="dark"] .smart-dashboard {
+  --sd-bg:#14241e; --sd-text:#e6f0e8; --sd-muted:#b7cabc; --sd-border:#3d5948; --sd-white:#20372c;
+}
+html[data-stay-theme="dark"] .stay-tools :is(input,select) { background:#20372c; color:#e6f0e8; border-color:#3d5948; }
+@media(max-width:600px) {
+  .stay-modal { padding:15px; }
+  .stay-map-frame { height:250px; }
+  .stay-calendar-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}

@@ -1,0 +1,268 @@
+
+.about-page {
+  background: #f0fff0;
+  color: #20352a;
+  min-height: 100vh;
+  font-family: inherit;
+}
+
+.about-hero {
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  padding: 70px 8%;
+  background:
+    linear-gradient(90deg, rgba(12, 32, 24, 0.88), rgba(12, 32, 24, 0.2)),
+    url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1800&q=85")
+    center/cover no-repeat;
+  color: #fff;
+}
+
+.about-hero-content {
+  max-width: 680px;
+}
+
+.about-label {
+  color: #b58a25;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.about-hero h1 {
+  font-size: clamp(36px, 5vw, 62px);
+  line-height: 1.12;
+  margin: 18px 0;
+}
+
+.about-hero h1 span {
+  display: block;
+  color: #f0c45b;
+}
+
+.about-hero p {
+  max-width: 540px;
+  color: #f0f0e9;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.about-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 14px 22px;
+  border-radius: 8px;
+  background: #d8ad43;
+  color: #17291f;
+  text-decoration: none;
+  font-weight: 700;
+  transition: 0.25s ease;
+}
+
+.about-btn:hover {
+  background: #f0c85d;
+  transform: translateY(-2px);
+}
+
+.about-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+  padding: 85px 8%;
+}
+
+.about-intro-image {
+  position: relative;
+}
+
+.about-intro-image img {
+  display: block;
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.about-image-tag {
+  position: absolute;
+  right: -15px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 18px 24px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 30px #173a2418;
+}
+
+.about-image-tag strong {
+  color: #94701e;
+  font-size: 19px;
+}
+
+.about-image-tag span {
+  color: #637166;
+  font-size: 13px;
+}
+
+.about-intro-content h2,
+.about-section-heading h2,
+.about-mission h2 {
+  margin: 14px 0;
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.2;
+}
+
+.about-intro-content p,
+.about-section-heading p,
+.about-mission p {
+  color: #647168;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.about-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.about-check span {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #dcebdc;
+  color: #38704b;
+}
+
+.about-features {
+  padding: 75px 8%;
+  background: #e5f5e5;
+}
+
+.about-section-heading {
+  max-width: 650px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.about-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.about-feature-card {
+  padding: 30px;
+  border: 1px solid #dce9da;
+  border-radius: 16px;
+  background: #fff;
+  transition: 0.25s ease;
+}
+
+.about-feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px #20352a12;
+}
+
+.about-feature-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: #f9edcf;
+  color: #9c761e;
+  font-size: 27px;
+}
+
+.about-feature-card h3 {
+  margin: 20px 0 10px;
+  font-size: 20px;
+}
+
+.about-feature-card p {
+  color: #68746b;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.about-mission {
+  margin: 65px 8%;
+  padding: 55px 25px;
+  border-radius: 20px;
+  background: #203c2d;
+  color: #fff;
+  text-align: center;
+}
+
+.about-mission h2 {
+  max-width: 650px;
+  margin: 15px auto;
+}
+
+.about-mission p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #d6e0d7;
+}
+
+@media (max-width: 800px) {
+  .about-intro {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 55px 6%;
+  }
+
+  .about-intro-image img {
+    height: 340px;
+  }
+
+  .about-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-features {
+    padding: 55px 6%;
+  }
+
+  .about-hero {
+    min-height: 390px;
+    padding: 55px 6%;
+  }
+
+  .about-image-tag {
+    right: 10px;
+  }
+
+  .about-mission {
+    margin: 45px 6%;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-hero h1 {
+    font-size: 36px;
+  }
+
+  .about-hero p {
+    font-size: 14px;
+  }
+
+  .about-intro-image img {
+    height: 280px;
+  }
+
+  .about-feature-card {
+    padding: 24px;
+  }
+}

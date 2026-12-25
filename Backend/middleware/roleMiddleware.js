@@ -1,0 +1,25 @@
+
+const authorizeRoles = (...roles) => {
+  return (req, res, next) => {
+     console.log("Logged-in user role:", req.user?.role);
+    console.log("Allowed roles:", roles);
+
+    if (!req.user) {
+      return res.status(401).json({
+        success: false,
+        message: "Please login first",
+      });
+    }
+
+    if (!roles.includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: "You are not authorized to access this resource",
+      });
+    }
+
+    next();
+  };
+};
+
+module.exports = authorizeRoles;
