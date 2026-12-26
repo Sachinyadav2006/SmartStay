@@ -1,3 +1,4 @@
+import { SMARTSTAY_API_BASE } from "../apiBase.js";
 
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -23,7 +24,7 @@ export default function Signup() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/signup",
+        (SMARTSTAY_API_BASE + "/api/auth/signup"),
         {
           method: "POST",
           headers: {

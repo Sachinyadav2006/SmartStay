@@ -1,7 +1,8 @@
+import { SMARTSTAY_API_BASE } from "../apiBase.js";
 import React, { useEffect, useRef, useState } from "react";
 import "./Profile.css";
 
-const PROFILE_API = "http://localhost:5000/api/auth/profile";
+const PROFILE_API = (SMARTSTAY_API_BASE + "/api/auth/profile");
 
 const emptyProfile = {
   name: "",

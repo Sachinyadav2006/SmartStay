@@ -1,3 +1,4 @@
+import { SMARTSTAY_API_BASE } from "../apiBase.js";
 
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -33,7 +34,7 @@ export default function Booking() {
 
   useEffect(() => {
     let mounted = true;
-    fetch("http://localhost:5000/api/hotels")
+    fetch((SMARTSTAY_API_BASE + "/api/hotels"))
       .then(async (response) => {
         const data = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(data.message || "Unable to load hotels.");
@@ -62,7 +63,7 @@ export default function Booking() {
     setAvailability(null);
     setAvailabilityError(null);
     const query = new URLSearchParams({ checkIn, checkOut, rooms });
-    fetch("http://localhost:5000/api/hotels/" + encodeURIComponent(hotelId) + "/availability?" + query, { signal: controller.signal })
+    fetch((SMARTSTAY_API_BASE + "/api/hotels/") + encodeURIComponent(hotelId) + "/availability?" + query, { signal: controller.signal })
       .then(async (response) => {
         const data = await response.json();
         if (!response.ok) throw new Error(data.message || "Unable to check availability.");
@@ -145,7 +146,7 @@ async function confirmBooking(e) {
   }
 
   try {
-    const response = await fetch("http://localhost:5000/api/bookings", {
+    const response = await fetch((SMARTSTAY_API_BASE + "/api/bookings"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

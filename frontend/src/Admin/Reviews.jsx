@@ -1,3 +1,4 @@
+import { SMARTSTAY_API_BASE } from "../apiBase.js";
 
 // import React, { useMemo, useState } from "react";
 // import { Link } from "react-router-dom";
@@ -476,7 +477,7 @@ import { Link } from "react-router-dom";
 import "./Reviews.css";
 
 // Backend configuration
-const API_URL = "http://localhost:5000/api/reviews";
+const API_URL = (SMARTSTAY_API_BASE + "/api/reviews");
 
 // Token storage: apne login code ke actual key se match karna.
 // Common token keys automatically check hongi.
@@ -582,7 +583,7 @@ export default function Reviews() {
 
   useEffect(() => {
     let mounted = true;
-    request("http://localhost:5000/api/hotels")
+    request((SMARTSTAY_API_BASE + "/api/hotels"))
       .then((data) => {
         if (mounted) setHotelOptions((data.hotels || []).filter((hotel) => hotel.id && hotel.name));
       })

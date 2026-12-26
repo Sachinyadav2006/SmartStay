@@ -5,8 +5,6 @@ import {
   MapPin,
   Mail,
   Phone,
-   Instagram,
-   Linkedin,
   ArrowRight,
   Hotel,
 } from "lucide-react";

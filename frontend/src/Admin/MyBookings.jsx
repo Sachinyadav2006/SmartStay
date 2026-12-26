@@ -1,3 +1,4 @@
+import { SMARTSTAY_API_BASE } from "../apiBase.js";
 
 
 import { useEffect, useState } from "react";
@@ -17,7 +18,7 @@ import {
 import "./MyBookings.css";
 import { BookingJourney } from "../pages/StayFeatures";
 
-const API_URL = "http://localhost:5000/api/bookings";
+const API_URL = (SMARTSTAY_API_BASE + "/api/bookings");
 
 const filters = [
   "All",

@@ -1,3 +1,4 @@
+import { SMARTSTAY_API_BASE } from "../apiBase.js";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./StayFeatures.css";
@@ -98,7 +99,7 @@ export function PriceCalendar({ hotelId, onSelect }) {
     if (!hotelId) return;
     let active = true;
     setDays([]); setError("");
-    fetch("http://localhost:5000/api/hotels/" + encodeURIComponent(hotelId) + "/calendar")
+    fetch((SMARTSTAY_API_BASE + "/api/hotels/") + encodeURIComponent(hotelId) + "/calendar")
       .then(async (r) => { const d = await r.json(); if (!r.ok) throw new Error(d.message); return d; })
       .then((d) => { if (active) setDays(d.days || []); })
       .catch((e) => { if (active) setError(e.message || "Calendar unavailable."); });
@@ -130,7 +131,7 @@ export function BookingJourney({ booking, onUpdate }) {
     e.preventDefault(); setBusy(true); setNotice("");
     try {
       const token = localStorage.getItem("token");
-      const r = await fetch("http://localhost:5000/api/bookings/" + booking._id + "/digital-check-in", {
+      const r = await fetch((SMARTSTAY_API_BASE + "/api/bookings/") + booking._id + "/digital-check-in", {
         method: "PATCH", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
         body: JSON.stringify({ arrivalTime, requests }),
       });

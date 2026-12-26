@@ -1,10 +1,11 @@
+import { SMARTSTAY_API_BASE } from "../apiBase.js";
 
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import { CreditCard, ShieldCheck, ArrowLeft } from "lucide-react";
 import "./Payment.css";
 
-const API_URL = "http://localhost:5000/api/bookings";
+const API_URL = (SMARTSTAY_API_BASE + "/api/bookings");
 
 function loadRazorpayScript() {
   return new Promise((resolve) => {

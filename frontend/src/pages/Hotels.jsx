@@ -1,3 +1,4 @@
+import { SMARTSTAY_API_BASE } from "../apiBase.js";
 
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -255,7 +256,7 @@ export default function Hotels() {
 
   useEffect(() => {
     let mounted = true;
-    fetch("http://localhost:5000/api/hotels")
+    fetch((SMARTSTAY_API_BASE + "/api/hotels"))
       .then(async (response) => {
         const data = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(data.message || "Unable to load hotels.");

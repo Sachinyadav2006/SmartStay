@@ -1,3 +1,4 @@
+import { SMARTSTAY_API_BASE } from "../../apiBase.js";
 
 import { useEffect, useState } from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
@@ -20,7 +21,7 @@ export default function ProtectedRoute({ allowedRoles = [] }) {
 
       try {
         const response = await fetch(
-          "http://localhost:5000/api/auth/check",
+          (SMARTSTAY_API_BASE + "/api/auth/check"),
           {
             headers: {
               Authorization: `Bearer ${token}`,

@@ -1,3 +1,4 @@
+import { SMARTSTAY_API_BASE } from "../apiBase.js";
 
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -53,9 +54,9 @@ const Dashboard = () => {
     };
 
     Promise.allSettled([
-      loadJson("http://localhost:5000/api/bookings/my"),
-      loadJson("http://localhost:5000/api/hotels"),
-      loadJson("http://localhost:5000/api/reviews/my-reviews"),
+      loadJson((SMARTSTAY_API_BASE + "/api/bookings/my")),
+      loadJson((SMARTSTAY_API_BASE + "/api/hotels")),
+      loadJson((SMARTSTAY_API_BASE + "/api/reviews/my-reviews")),
     ]).then(([bookingResult, hotelResult, reviewResult]) => {
       if (controller.signal.aborted) return;
       const loadErrors = [];
@@ -245,7 +246,7 @@ const Dashboard = () => {
     setBookingNotice("");
     try {
       const token = localStorage.getItem("token");
-      const response = await fetch(`http://localhost:5000/api/bookings/${booking.id}/cancel`, {
+      const response = await fetch(`${SMARTSTAY_API_BASE}/api/bookings/${booking.id}/cancel`, {
         method: "PATCH", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       });
       const data = await response.json().catch(() => ({}));
