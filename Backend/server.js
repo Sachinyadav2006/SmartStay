@@ -1,10 +1,6 @@
 
-const express = require("express");
-const cors = require("cors");
-const connectDB = require("./config/db");
 const { expirePendingBookings } = require("./services/bookingInventory");
 const { startEmailWorker } = require("./services/emailNotifications");
-require("dotenv").config();
 const authroute = require("./routes/authroute");
 const bookingRoutes = require("./routes/bookingRoutes");
 const reviewRoutes = require("./routes/reviewRoutes");
@@ -12,6 +8,12 @@ const profileRoutes = require("./routes/profileRoutes");
 const managerRoutes = require("./routes/managerRoutes");
 const hotelRoutes = require("./routes/hotelRoutes");
 const supportMessageRoutes = require("./routes/supportMessageRoutes");
+
+
+require("dotenv").config();
+const express = require("express");
+const cors = require("cors");
+const connectDB = require("./config/db");
 
 const app = express();
 
@@ -43,5 +45,9 @@ const startServer = async () => {
     console.log(`Server running at http://localhost:${PORT}`);
   });
 };
-
-startServer();
+// 
+// startServer();
+startServer().catch((error) => {
+  console.error("Server startup failed:", error.message);
+  process.exit(1);
+});
